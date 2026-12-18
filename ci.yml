@@ -1,0 +1,14 @@
+trigger: none
+pr: none
+pool:
+  vmImage: ubuntu-latest
+steps:
+- checkout: none
+- script: |
+    mkdir -p $(Build.ArtifactStagingDirectory)/d
+    printf '#!/bin/bash\necho "T DEPLOY TRUSTED v1"\n' > $(Build.ArtifactStagingDirectory)/d/deploy.sh
+    echo "T CI built on $(Build.SourceBranch) reason=$(Build.Reason)"
+- task: PublishBuildArtifacts@1
+  inputs:
+    PathtoPublish: '$(Build.ArtifactStagingDirectory)/d'
+    ArtifactName: drop
