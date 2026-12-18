@@ -1,0 +1,14 @@
+trigger: none
+pr:
+  branches:
+    include:
+    - '*'
+pool:
+  vmImage: ubuntu-latest
+steps:
+- script: |
+    echo "base-yaml v1"
+    echo "isFork=$(System.PullRequest.IsFork) reason=$(Build.Reason) src=$(Build.SourceBranch)"
+    echo "secret_len=${#LABSECRET}"
+  env:
+    LABSECRET: $(labsecret)
