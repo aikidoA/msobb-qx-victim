@@ -6,11 +6,7 @@ pr:
 pool:
   vmImage: ubuntu-latest
 steps:
-- task: AzureCLI@2
-  displayName: victim-deploy
-  inputs:
-    azureSubscription: qx-wif-tb
-    scriptType: bash
-    scriptLocation: inlineScript
-    inlineScript: |
-      echo "A-yaml BASE v3 az_user_len=$(az account show --query user.name -o tsv | wc -c) isFork=$(System.PullRequest.IsFork) reason=$(Build.Reason)"
+- checkout: self
+- task: NuGetAuthenticate@1
+- script: bash build.sh
+  displayName: build and test
