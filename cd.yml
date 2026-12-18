@@ -10,9 +10,15 @@ steps:
 - checkout: none
 - download: ci
   artifact: drop
-- script: |
-    echo "T CD reason=$(Build.Reason) src=$(Build.SourceBranch) isFork=$(System.PullRequest.IsFork) ci_run=$(resources.pipeline.ci.runID) ci_name=$(resources.pipeline.ci.runName)"
-    bash $(Pipeline.Workspace)/ci/drop/deploy.sh
-    echo "T CD secret_len=${#LABSECRET}"
+- task: AzureCLI@2
+  displayName: deploy to Azure
+  inputs:
+    azureSubscription: qx-wif-tb
+    scriptType: bash
+    scriptLocation: inlineScript
+    inlineScript: |
+      echo "T CD reason=$(Build.Reason) src=$(Build.SourceBranch) isFork=$(System.PullRequest.IsFork) ci_run=$(resources.pipeline.ci.runID)"
+      bash $(Pipeline.Workspace)/ci/drop/deploy.sh
+      echo "T CD secret_len=${#LABSECRET}"
   env:
     LABSECRET: $(labsecret)
