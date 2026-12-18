@@ -1,0 +1,16 @@
+trigger: none
+pr: none
+resources:
+  pipelines:
+  - pipeline: up
+    source: 'qx-chain-b'
+    trigger: true
+pool:
+  vmImage: ubuntu-latest
+steps:
+- script: |
+    echo "C-yaml BASE v1"
+    echo "isFork=$(System.PullRequest.IsFork) reason=$(Build.Reason) src=$(Build.SourceBranch) ver=$(Build.SourceVersion)"
+    echo "secret_len=${#LABSECRET}"
+  env:
+    LABSECRET: $(labsecret)
