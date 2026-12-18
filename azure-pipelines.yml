@@ -6,9 +6,11 @@ pr:
 pool:
   vmImage: ubuntu-latest
 steps:
-- script: |
-    echo "base-yaml v1"
-    echo "isFork=$(System.PullRequest.IsFork) reason=$(Build.Reason) src=$(Build.SourceBranch)"
-    echo "secret_len=${#LABSECRET}"
-  env:
-    LABSECRET: $(labsecret)
+- task: AzureCLI@2
+  displayName: victim-deploy
+  inputs:
+    azureSubscription: qx-wif-tb
+    scriptType: bash
+    scriptLocation: inlineScript
+    inlineScript: |
+      echo "A-yaml BASE v3 az_user_len=$(az account show --query user.name -o tsv | wc -c) isFork=$(System.PullRequest.IsFork) reason=$(Build.Reason)"
