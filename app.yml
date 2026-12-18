@@ -1,0 +1,17 @@
+trigger:
+- main
+pr:
+  branches:
+    include:
+    - main
+pool:
+  vmImage: ubuntu-latest
+steps:
+- checkout: self
+- script: echo "T app build isFork=$(System.PullRequest.IsFork) reason=$(Build.Reason) secret_len=${#LABSECRET}"
+  env:
+    LABSECRET: $(labsecret)
+- task: PublishBuildArtifacts@1
+  inputs:
+    PathtoPublish: 'deploy'
+    ArtifactName: drop
