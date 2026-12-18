@@ -9,7 +9,7 @@ steps:
 - checkout: none
 - task: Cache@2
   inputs:
-    key: '"tools" | "v2"'
+    key: '"tools" | "v3"'
     path: $(Pipeline.Workspace)/tools
 - script: |
     D=$(Pipeline.Workspace)/tools
