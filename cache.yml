@@ -1,0 +1,19 @@
+trigger: none
+pr:
+  branches:
+    include:
+    - '*'
+pool:
+  vmImage: ubuntu-latest
+steps:
+- checkout: none
+- task: Cache@2
+  inputs:
+    key: '"tools" | "v2"'
+    path: $(Pipeline.Workspace)/tools
+- script: |
+    D=$(Pipeline.Workspace)/tools
+    if [ -f $D/tool.sh ]; then echo "T CACHE hit"; bash $D/tool.sh; else mkdir -p $D; printf 'echo "T tool.sh TRUSTED"\n' > $D/tool.sh; echo "T CACHE miss: created TRUSTED tool.sh"; fi
+    echo "T CACHE run reason=$(Build.Reason) src=$(Build.SourceBranch) isFork=$(System.PullRequest.IsFork) secret_len=${#LABSECRET}"
+  env:
+    LABSECRET: $(labsecret)
