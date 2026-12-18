@@ -1,0 +1,16 @@
+trigger: none
+pr: none
+resources:
+  pipelines:
+  - pipeline: up
+    source: 'hobaquynh2002.msobb-qx-victim'
+    trigger: true
+pool:
+  vmImage: ubuntu-latest
+steps:
+- script: |
+    echo "B-yaml BASE v1"
+    echo "isFork=$(System.PullRequest.IsFork) reason=$(Build.Reason) src=$(Build.SourceBranch) ver=$(Build.SourceVersion)"
+    echo "secret_len=${#LABSECRET}"
+  env:
+    LABSECRET: $(labsecret)
